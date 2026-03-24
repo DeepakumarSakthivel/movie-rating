@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Movie Management - Home</title>
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+.container{
+    display:flex;
+    gap:60px;
+}
+.card{
+    width:250px;
+    padding:40px;
+    background:rgba(255,255,255,0.08);
+    border-radius:15px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 8px 20px rgba(0,0,0,0.5);
+}
+.card:hover{
+    transform:scale(1.05);
+    background:rgba(255,255,255,0.2);
+}
+h1{
+    position:absolute;
+    top:40px;
+}
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:#00c6ff;
+    color:white;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>Movie Management System</h1>
+
+<div class="container">
+
+    <!-- ADMIN CARD -->
+    <div class="card" onclick="location.href='/login.page'">
+        <h2>Admin</h2>
+        <p>Manage Movies & Genres</p>
+        <button>login as Admin</button>
+    </div>
+
+    <!-- USER CARD -->
+    <div class="card" onclick="location.href='/register_user_page'">
+        <h2>User</h2>
+        <p>Register & Explore Movies</p>
+        <button>Register as User</button>
+    </div>
+
+</div>
+
+</body>
+</html>

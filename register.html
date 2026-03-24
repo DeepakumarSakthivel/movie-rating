@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Register</title>
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI;
+    background:linear-gradient(135deg,#1d4350,#a43931);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.box{
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    width:350px;
+}
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+button{
+    width:100%;
+    padding:10px;
+    background:#1d4350;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+.back{
+    margin-top:10px;
+    background:gray;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>User Registration</h2>
+
+    <!-- 🔥 IMPORTANT FORM START -->
+    <form method="POST" action="/register_user">
+
+        <input type="text" name="name" placeholder="Full Name" required>
+
+        <input type="email" name="email" placeholder="Email" required>
+
+        <input type="tel"
+               name="phone"
+               placeholder="9876543210"
+               pattern="[0-9]{10}"
+               required>
+
+        <input type="password" name="password" placeholder="Password" required>
+
+        <button type="submit">Register</button>
+
+    </form>
+    <!-- 🔥 FORM END -->
+
+    <button class="back" onclick="location.href='/'">Back</button>
+</div>
+
+</body>
+</html>

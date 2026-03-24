@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Reviews</title>
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI;
+    background:#0f2027;
+    color:white;
+}
+.navbar{
+    background:linear-gradient(90deg,#1c2833,#2c3e50);
+    padding:15px;
+    text-align:center;
+}
+.container{
+    padding:30px;
+}
+.review-card{
+    background:#1f2d3a;
+    padding:15px;
+    margin-bottom:20px;
+    border-radius:12px;
+}
+button{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    background:gray;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="navbar">User Reviews & Feedback</div>
+
+<div class="container">
+
+{% for review in reviews %}
+<div class="review-card">
+    <h4>{{ review[1] }}</h4>
+    ⭐ {{ review[3] }}/5 <br>
+    {{ review[2] }} <br>
+    <small>{{ review[4] }}</small>
+</div>
+{% endfor %}
+
+<button onclick="location.href='/admin_dashboard'">Back</button>
+
+</div>
+
+</body>
+</html>

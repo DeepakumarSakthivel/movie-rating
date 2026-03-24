@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI;}
+body{background:#0f2027;color:white;}
+
+/* NAVBAR */
+.navbar{
+    background:linear-gradient(90deg,#1c2833,#2c3e50);
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* LAYOUT */
+.container{
+    display:flex;
+    padding:20px;
+    gap:20px;
+}
+
+/* LEFT SIDEBAR */
+.sidebar{
+    width:22%;
+    background:#16222a;
+    padding:20px;
+    border-radius:12px;
+}
+
+.sidebar h3{margin-bottom:15px;}
+
+.genre-item{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+}
+
+.badge{
+    background:#27ae60;
+    padding:5px 10px;
+    border-radius:15px;
+    font-size:12px;
+}
+
+/* MAIN */
+.main{
+    width:55%;
+}
+
+.cards{
+    display:flex;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.card{
+    flex:1;
+    background:#1f2d3a;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+}
+
+/* MOVIES GRID */
+.movies{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.movies img{
+    width:100%;
+    height:120px;
+    border-radius:10px;
+    object-fit:cover;
+}
+
+/* RIGHT PANEL */
+.right-panel{
+    width:23%;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.activity-card{
+    background:#16222a;
+    padding:20px;
+    border-radius:12px;
+}
+
+.review-card{
+    background:#1f2d3a;
+    padding:20px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.review-card:hover{
+    background:#273746;
+    transform:scale(1.03);
+}
+
+/* BOTTOM TABLE */
+.bottom-table{
+    margin:20px;
+    background:#16222a;
+    padding:20px;
+    border-radius:12px;
+}
+
+.bottom-table table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.bottom-table img{
+    box-shadow:0 4px 10px rgba(0,0,0,0.5);
+}
+
+.bottom-table th,
+.bottom-table td{
+    padding:12px;
+    border-bottom:1px solid #2c3e50;
+}
+
+.action-btn{
+    padding:6px 12px;
+    background:#2980b9;
+    border:none;
+    color:white;
+    border-radius:5px;
+    margin-right:5px;
+    cursor:pointer;
+}
+
+.action-btn:hover{
+    background:#3498db;
+}
+.back-btn{
+    position:fixed;
+    bottom:20px;
+    left:20px;
+    padding:10px 20px;
+    border:none;
+    border-radius:6px;
+    background:#555;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>Admin Dashboard | Movie Management</h2>
+    <div id="clock"></div>
+</div>
+
+<div class="container">
+
+    <!-- LEFT -->
+    <div class="sidebar">
+        <h3>Genre Management</h3>
+
+        <div class="genre-item">Action <span class="badge">Active</span></div>
+        <div class="genre-item">Comedy <span class="badge">Active</span></div>
+        <div class="genre-item">Drama <span class="badge">Active</span></div>
+        <div class="genre-item">Horror <span class="badge">Active</span></div>
+        <div class="genre-item">Sci-Fi <span class="badge">Active</span></div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="main">
+
+        <div class="cards">
+            <div class="card">Total Movies<h2>1250</h2></div>
+            <div class="card">Active Movies<h2>980</h2></div>
+            <div class="card">Inactive Movies<h2>270</h2></div>
+            <div class="card">New This Month<h2>45</h2></div>
+        </div>
+
+        <div class="movies">
+            <img src="static/images/24.webp">
+            <img src="static/images/master.webp">
+            <img src="static/images/RRR.webp">
+            <img src="static/images/Vikram.webp">
+            <img src="static/images/Avatar.webp">
+            <img src="static/images/Inception.webp">
+            <img src="static/images/Titanic.webp">
+            <img src="static/images/96.webp">
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right-panel">
+
+        <div class="activity-card">
+            <h3>User Activity</h3>
+            <p>Online Users: 31</p>
+            <p>New Signups: 12</p>
+            <p>Total Users: 8450</p>
+        </div>
+
+        <div class="review-card" onclick="openReviews()">
+            <h3>Reviews & Feedback</h3>
+            <p>Click to view user reviews</p>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="bottom-table">
+    <h3>Genre Master Table</h3>
+   
+<table>
+
+<tr>
+    <th>Movie Name</th>
+    <th>Genre</th>
+    <th>Action</th>
+</tr>
+
+{% for movie in movies %}
+
+<tr>
+
+<td>{{ movie[0] }}</td>
+
+<td>{{ movie[1] }}</td>
+
+<td>
+<td>
+
+<button class="action-btn"
+onclick="editMovie(this,'{{ movie[0] }}','{{ movie[1] }}')">
+Edit
+</button>
+
+<button class="action-btn"
+onclick="deleteMovie('{{ movie[0] }}')">
+Delete
+</button>
+
+</td>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+ 
+<script>
+function openReviews(){
+    window.location.href="/reviews";
+}
+
+
+function updateClock(){
+    let now = new Date();
+    document.getElementById("clock").innerHTML =
+        now.toLocaleTimeString();
+}
+setInterval(updateClock,1000);
+function goToLogin(){
+    window.location.href="/login.page";  // change if needed
+}
+
+function editMovie(btn, movieName, genre){
+
+    const newName = prompt("Edit Movie Name", movieName);
+    const newGenre = prompt("Edit Genre", genre);
+
+    if(newName && newGenre){
+
+        fetch("/edit_movie",{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                old_name:movieName,
+                new_name:newName,
+                genre:newGenre
+            })
+        })
+
+        .then(res => res.text())
+        .then(data => {
+
+            alert(data);
+
+            const row = btn.closest("tr");
+
+            row.cells[0].innerText = newName;
+            row.cells[1].innerText = newGenre;
+
+        });
+
+    }
+
+}
+</script>
+<button class="back-btn" onclick="goToLogin()">Back</button>
+</body>
+</html>
